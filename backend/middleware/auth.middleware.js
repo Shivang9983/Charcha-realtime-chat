@@ -1,9 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/user.model.js';
 
-// Shared identity check used by both the HTTP middleware below and the Socket.IO
-// handshake middleware (backend/socket.js) - the real-time layer must trust the
-// same httpOnly JWT cookie as the REST API, never a client-supplied value.
+
 export const verifyAuthToken = async (token) => {
   if (!token) return null;
 
